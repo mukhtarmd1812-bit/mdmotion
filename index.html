@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD Motion</title>
-<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 76 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. Black, cinematic showreel site with a red contact section.">
+<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 76 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. Black, cinematic 3D site: a turning cylinder of playing reels you can drag, tilting cards and a red contact section.">
 <meta name="description" content="MD Motion: reels, podcast clips, brand promos and ads, edited by Mukhtar.">
 <meta property="og:title" content="MD Motion | Video editor">
 <meta property="og:description" content="Raw clips in. Scroll-stoppers out. Reels edited by Mukhtar.">
@@ -42,23 +42,25 @@ nav{display:flex;gap:30px;font-size:15px}nav a{color:var(--soft);padding:10px 0}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
 main{overflow-x:clip}
-.hero{position:relative;overflow:hidden;min-height:clamp(640px,calc(100vh - 119px),940px);display:flex;flex-direction:column;text-align:center;
+.hero{position:relative;overflow:hidden;min-height:clamp(640px,calc(100vh - 119px),1080px);display:flex;flex-direction:column;text-align:center;
   background:radial-gradient(60% 46% at 50% 78%,#4d0915,transparent 72%)}
 .say{position:relative;z-index:2;padding:clamp(20px,4.2vh,48px) var(--gut) 0}
 .who{color:var(--soft);font-size:17px;margin:0 0 12px}.who b{color:var(--ink);font-weight:600}
 h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spacing:-.045em}
 .lede{color:var(--soft);font-size:18px;max-width:38em;margin:16px auto 22px;text-wrap:balance}
 .say .row{justify-content:center}
-.arc{--w:clamp(168px,min(15.4vw,25vh),262px);--r:calc(var(--w)*4.7);position:relative;flex:1;min-height:calc(var(--w)*2.2);margin-top:12px;perspective:calc(var(--w)*5.6);perspective-origin:50% 46%}
-.ring{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.tile{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:9/16;margin:calc(var(--w)*-.889) 0 0 calc(var(--w)*-.5);padding:0;border:0;background:var(--panel);border-radius:10px;overflow:hidden;cursor:pointer;
-  transform:translateZ(var(--r)) rotateY(var(--a)) translateZ(calc(var(--r)*-1))}
-.tile video,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tile::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.3);transition:opacity .3s}
-.tile:hover::after,.main::after{opacity:0}
-.main{transform:translateZ(calc(var(--w)*.95));box-shadow:0 30px 80px -20px #000}
+.arc{--w:clamp(112px,min(9.6vw,17.2vh),190px);--r:calc(var(--w)*6.5);position:relative;flex:1;min-height:calc(var(--w)*4.1);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform}
+.tile{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.7778);margin-left:calc(var(--w)*-.5);border-radius:8px;overflow:hidden;background:var(--panel) url(media/p/atlas.jpg) 0 0/1000% 800%;backface-visibility:hidden;cursor:pointer;
+  transform:rotateY(var(--a)) translate3d(0,var(--y),calc(var(--r)*-1))}
+.tile video,.main video,.main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.26);transition:opacity .25s}
+.tile:hover::after{opacity:0}.tile:hover{box-shadow:inset 0 0 0 3px #fff}
+.main{position:absolute;left:50%;top:calc(var(--w)*.1);width:calc(var(--w)*1.98);aspect-ratio:9/16;margin-left:calc(var(--w)*-.99);padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 90px 10px #000;transform:translateZ(calc(var(--w)*.5)) rotateX(var(--mx,0deg)) rotateY(var(--my,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .main span{position:absolute;inset:auto 0 0;padding:60px 16px 14px;text-align:left;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.82))}
 .main small{display:block;font-weight:400;font-size:14px;color:#d8d6d2}
+.hint{margin:0;padding:14px var(--gut) 20px;color:var(--soft);font-size:14px}
 
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
 .head p{margin:0;color:var(--soft);max-width:30em}
@@ -69,24 +71,35 @@ h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spac
 .tabs i{font-style:normal;font-weight:400;color:var(--soft);margin-left:6px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
 .card{align-self:start;padding:0;border:0;background:none;text-align:left;cursor:pointer}
-.frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel)}
+.frame{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel)}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .frame video{opacity:0}.playing .frame video{opacity:1}
-.card:hover img{transform:scale(1.035)}
+.frame::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.3),transparent 55%)}
+.card:hover .frame{box-shadow:0 30px 50px -18px rgba(255,45,70,.38)}.card:hover .frame::after{opacity:1}
+@keyframes rise{from{transform:perspective(1100px) rotateX(-34deg) translateY(50px)}to{transform:none}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.card{transform-origin:50% 0;animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
 .frame time{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.72);font-size:13px;font-variant-numeric:tabular-nums}
 .card b{display:block;margin-top:13px;font-weight:600;line-height:1.35}
 .card small{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--soft)}
 .more{display:flex;justify-content:center;margin-top:52px}
 
-.serv{background:var(--panel)}
-.serv ul{list-style:none;margin:44px 0 0;padding:0}
-.serv li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 150px;gap:36px;align-items:center;border-top:1px solid #38383d;padding:22px 0}
-.serv h3{font-size:clamp(23px,2.5vw,34px);line-height:1.15;font-weight:500}.serv p{margin:0;color:var(--soft);max-width:34em}
-.serv img{width:150px;height:96px;object-fit:cover;object-position:50% 34%;border-radius:8px;display:block}
+.serv{background:var(--panel);overflow:hidden}
+.serv ul{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;perspective:1500px}
+.serv li{position:relative;aspect-ratio:3/5.4;border-radius:10px;overflow:hidden;background:#000;transform:rotateY(24deg);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;box-shadow:-18px 26px 40px -14px #000}
+.serv li:hover{transform:translateZ(70px);box-shadow:0 34px 60px -10px #000}
+.serv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serv li div{position:absolute;inset:auto 0 0;padding:110px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.9) 46%)}
+.serv h3{font-size:clamp(19px,1.7vw,24px);line-height:1.15}.serv p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#d8d6d2}
 
 .end{background:var(--deep);color:#fff}
-.end h2{font-size:clamp(42px,7.4vw,108px);line-height:.98;max-width:10em}
-.end p{font-size:18px;max-width:34em;margin:26px 0 40px}
+.end h2{font-size:clamp(42px,5.7vw,84px);line-height:1;max-width:10em}
+.end{overflow:hidden}.top3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:44px}
+.solid{height:clamp(170px,25vw,360px);perspective:1100px;display:grid;place-items:center}
+.solid div{position:relative;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-32deg);font:italic 700 clamp(130px,19.5vw,290px)/1 var(--display);letter-spacing:-.06em}
+@keyframes sway{from{transform:rotateX(-10deg) rotateY(-40deg)}to{transform:rotateX(8deg) rotateY(34deg)}}
+.solid.on div{animation:sway 6s ease-in-out infinite alternate}
+.solid i{display:block;color:#6d0615}.solid i+i{position:absolute;inset:0}.solid i:last-child{color:#fff}
+.end p{font-size:18px;max-width:34em;margin:26px 0 0}
 .ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
 .ways a{border-top:1px solid rgba(255,255,255,.5);padding:18px 0;font-weight:600;overflow-wrap:anywhere}
 .ways a:hover{border-color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -96,24 +109,24 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.95);display:grid;place-items:center;padding:16px}
 .lb video{display:block;height:min(80vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;margin:auto}
+@keyframes flip{from{transform:perspective(1200px) rotateY(-70deg) scale(.8)}to{transform:none}}.lb>div{animation:flip .55s cubic-bezier(.2,.8,.2,1)}
 .lb p{text-align:center;margin:14px 0 0;font-weight:600}.lb small{display:block;font-weight:400;color:var(--soft);font-size:14px}
 .lb .x{position:absolute;top:14px;right:14px;min-height:44px;padding:0 18px}
 
 @media(max-width:960px){
   nav{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .serv li{grid-template-columns:minmax(0,1fr) 150px;gap:10px 24px}.serv li p{grid-row:2;grid-column:1}.serv img{grid-row:1/3;grid-column:2}
+  .serv ul{display:flex;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding:10px var(--gut) 44px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.serv li{flex:0 0 min(64vw,270px);scroll-snap-align:start;transform:rotateY(12deg)}
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
   .contact span{display:none}.contact .in{justify-content:space-between;column-gap:14px}
   .contact a{font-size:13px}
-  .hero{min-height:0}.arc{--w:46vw;flex:none;height:102vw;margin-top:20px}.say{padding-top:26px}.lede{font-size:16px}
+  .hero{min-height:0}.arc{--w:29vw;flex:none;height:119vw;min-height:0;margin-top:22px}.say{padding-top:26px}.lede{font-size:16px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card b{font-size:15px}
-  .serv li{grid-template-columns:minmax(0,1fr) 92px;gap:8px 16px}.serv img{width:92px;height:92px}
-  .ways{grid-template-columns:minmax(0,1fr)}
+  .ways{grid-template-columns:minmax(0,1fr)}.top3{grid-template-columns:minmax(0,1fr);gap:10px}.solid{height:210px}.solid div{font-size:170px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -136,7 +149,8 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
     <p class="lede">Talking heads, podcasts, brand promos and ads, with motion captions, colour grading and After Effects graphics that hold attention.</p>
     <div class="row"><a class="btn" href="#work">Watch the work</a><a class="btn line" href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener">@mdmotion.in</a></div>
   </div>
-  <div class="arc" id="arc"><div class="ring" id="ring"></div></div>
+  <div class="arc" id="arc"><div class="ring" id="ring" aria-hidden="true"></div></div>
+  <p class="hint">Drag to spin the gallery. Tap a reel to watch it.</p>
 </section>
 
 <section class="band" id="work"><div class="in">
@@ -149,17 +163,17 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 <section class="band serv" id="services"><div class="in">
   <h2>What I edit</h2>
   <ul>
-    <li><h3>Talking heads and podcasts</h3><p>Hook-first cuts, word-timed captions, B-roll, zooms and a clean sound mix.</p><img src="media/luxe.jpg" alt="" loading="lazy"></li>
-    <li><h3>Doctors and clinics</h3><p>Myth vs fact, tier lists, reactions and explainers with medical B-roll and clear on-screen titles.</p><img src="media/dm-tier.jpg" alt="" loading="lazy"></li>
-    <li><h3>Real estate</h3><p>Listings, city comparisons and realtor reels with maps, tables and big numbers.</p><img src="media/rg-cities.jpg" alt="" loading="lazy"></li>
-    <li><h3>Brands and ads</h3><p>Restaurant, retail and product promos, festive campaigns and short before/after ads for Instagram.</p><img src="media/vh-diwali.jpg" alt="" loading="lazy"></li>
-    <li><h3>Motion graphics</h3><p>After Effects titles, 3D glass and kinetic type, screen animations and logo reveals.</p><img src="media/hiring.jpg" alt="" loading="lazy"></li>
+    <li><img src="media/luxe.jpg" alt="" loading="lazy"><div><h3>Talking heads and podcasts</h3><p>Hook-first cuts, word-timed captions, B-roll, zooms and a clean sound mix.</p></div></li>
+    <li><img src="media/dm-tier.jpg" alt="" loading="lazy"><div><h3>Doctors and clinics</h3><p>Myth vs fact, tier lists, reactions and explainers with medical B-roll and clear on-screen titles.</p></div></li>
+    <li><img src="media/rg-cities.jpg" alt="" loading="lazy"><div><h3>Real estate</h3><p>Listings, city comparisons and realtor reels with maps, tables and big numbers.</p></div></li>
+    <li><img src="media/vh-diwali.jpg" alt="" loading="lazy"><div><h3>Brands and ads</h3><p>Restaurant, retail and product promos, festive campaigns and short before/after ads for Instagram.</p></div></li>
+    <li><img src="media/hiring.jpg" alt="" loading="lazy"><div><h3>Motion graphics</h3><p>After Effects titles, 3D glass and kinetic type, screen animations and logo reveals.</p></div></li>
   </ul>
 </div></section>
 
 <section class="band end" id="contact"><div class="in">
-  <h2>Got raw footage? Let's make it move.</h2>
-  <p>Send your clip and deadline. I reply within a day.</p>
+  <div class="top3"><div><h2>Got raw footage? Let's make it move.</h2>
+  <p>Send your clip and deadline. I reply within a day.</p></div><div class="solid" id="solid" aria-hidden="true"><div></div></div></div>
   <div class="ways">
     <a href="https://wa.me/916204550880" target="_blank" rel="noopener"><small>WhatsApp</small>+91 62045 50880</a>
     <a href="tel:+916204550880"><small>Call</small>+91 62045 50880</a>
@@ -268,22 +282,60 @@ const clip = id => blobs[id] ||= fetch(`media/${id}.mp4`).then(r => { if (!r.ok)
   .then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'}))).catch(() => `media/${id}.mp4`);
 const mmss = s => `${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
 
-// hero: the reels stand on the inside of a cylinder, with the main picture in front
-const SIDE = {'-4':'vh-diwali','-3':'dm-tier','-2':'money','-1':'viral','1':'rg-cities','2':'luxe','3':'hiring','4':'ravix'};
-const tile = (id, i) => `<button class="tile${i ? '' : ' main'}" data-id="${id}" data-i="${i}" style="--a:${-Math.sign(i)*(Math.abs(i)*13 + 3.5)}deg" aria-label="Play ${byId[id][1]}"><video poster="media/${id}.jpg" muted loop playsinline preload="none"></video></button>`;
-$('ring').innerHTML = [-4,-3,-2,-1,1,2,3,4].map(i => tile(SIDE[i], i)).join('') +
-  (PHOTO ? `<div class="tile main" style="cursor:default"><img src="${PHOTO}" alt="Mukhtar, video editor"><span>Mukhtar<small>MD Motion</small></span></div>` : tile('gold', 0));
-const reach = innerWidth < 600 ? 1 : 3;
-$('ring').querySelectorAll('button').forEach(b => {
-  b.onclick = () => open(b.dataset.id);
-  const i = Math.abs(b.dataset.i);
-  if (calm || i > reach) return;
-  const v = b.querySelector('video'); v.muted = true;
-  setTimeout(() => clip(b.dataset.id).then(u => { v.src = u; v.play().catch(() => {}); }), i * 500);
+// hero: every reel stands on the inside of a slowly turning cylinder, two rows high
+const COLS = WORK.length / 2, STEP = 360 / COLS, arc = $('arc'), ring = $('ring'), small = innerWidth < 700;
+ring.innerHTML = WORK.map(([id], i) => `<div class="tile" data-id="${id}" style="--a:${-(i % COLS) * STEP}deg;--y:${i < COLS ? '0px' : 'calc(var(--w)*1.85)'};background-position:${(i % 10) / 9 * 100}% ${Math.floor(i / 10) / 7 * 100}%"></div>`).join('');
+arc.insertAdjacentHTML('beforeend', PHOTO ? `<div class="main" id="main" style="cursor:default"><img src="${PHOTO}" alt="Mukhtar, video editor"><span>Mukhtar<small>MD Motion</small></span></div>`
+  : `<button class="main" id="main" data-id="luxe" aria-label="Play Luxe Behind-Head"><video poster="media/luxe.jpg" muted loop playsinline></video></button>`);
+if (!PHOTO && !calm) clip('luxe').then(u => { const m = $('main').firstChild; m.muted = true; m.src = u; m.play().catch(() => {}); });
+const tiles = [...ring.children], minis = {};
+const mini = id => minis[id] ||= fetch(`media/p/${id}.mp4`).then(r => r.blob()).then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
+const SEE = 58, PLAY = calm ? -1 : small ? 16 : 44;
+let turn = 0, speed = 0, last = 0, mark = null, live = true, grab = null, moved = 0, over = false;
+function stage() {   // hide what is behind the camera, run previews only on a checkerboard of what is in front
+  tiles.forEach((t, i) => {
+    const c = i % COLS, d = Math.abs(((c * STEP - turn) % 360 + 540) % 360 - 180);
+    t.style.visibility = d < SEE ? '' : 'hidden';
+    const run = live && d < PLAY && (c + (i >= COLS)) % 2 === 0;
+    if (run === !!t.run) return;
+    t.run = run; let v = t.firstChild;
+    if (!run) return v && v.pause();
+    if (v) return v.play().catch(() => {});
+    v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; t.append(v); v.style.opacity = 0;
+    v.onplaying = () => v.style.opacity = 1;
+    mini(t.dataset.id).then(u => { v.src = u; if (t.run) v.play().catch(() => {}); }).catch(() => {});
+  });
+}
+function spin(now) {
+  const dt = Math.min(now - last, 50); last = now;
+  if (!grab) { const rest = calm ? 0 : over ? .0012 : .0045; speed += (rest - speed) * Math.min(1, dt / 500); turn += speed * dt; }
+  ring.style.transform = `translateZ(var(--r)) rotateY(${turn.toFixed(3)}deg)`;
+  const m = Math.floor(turn / STEP); if (m !== mark) { mark = m; stage(); }
+  if (live) requestAnimationFrame(spin);
+}
+new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; stage(); if (live && !was) requestAnimationFrame(spin); }).observe(arc);
+requestAnimationFrame(spin);
+arc.onpointerdown = e => { grab = {x:e.clientX, t:performance.now()}; moved = 0; speed = 0; arc.classList.add('drag'); };
+addEventListener('pointermove', e => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x, n = performance.now(), k = 60 / innerWidth; moved += Math.abs(dx);
+  turn -= dx * k; speed = -dx * k / Math.max(n - grab.t, 8); grab = {x:e.clientX, t:n};
 });
-if (!calm && matchMedia('(hover: hover)').matches) document.querySelector('.hero').onpointermove = e => {
-  $('ring').style.transform = `rotateY(${((e.clientX / innerWidth - .5) * 5).toFixed(2)}deg)`;
-};
+const drop = () => { grab = null; arc.classList.remove('drag'); };
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+arc.onclick = e => { const t = e.target.closest('[data-id]'); if (t && moved < 8) open(t.dataset.id); };
+arc.ondragstart = () => false;
+if (matchMedia('(hover: hover)').matches && !calm) {
+  arc.onpointerenter = () => over = true;
+  arc.onpointerleave = () => over = false;
+  document.querySelector('.hero').onpointermove = e => {
+    $('main').style.setProperty('--my', `${((e.clientX / innerWidth - .5) * 26).toFixed(1)}deg`);
+    $('main').style.setProperty('--mx', `${((.5 - e.clientY / innerHeight) * 12).toFixed(1)}deg`);
+  };
+}
+// solid MD logo: stacked slices, white face in front
+const N = 18; $('solid').firstChild.innerHTML = Array.from({length:N}, (_, i) => `<i style="transform:translateZ(${(i - N / 2) * 2.2}px)">MD</i>`).join('');
+new IntersectionObserver(([e]) => $('solid').classList.toggle('on', e.isIntersecting)).observe($('solid'));
 
 // grid
 let cat = 'all', all = false;
@@ -305,12 +357,15 @@ const hover = matchMedia('(hover: hover)').matches;
 cards.forEach(c => {
   c.onclick = () => open(c.dataset.id);
   if (!hover || calm) return;
-  let on = false, v;
+  let on = false, v; const f = c.firstChild;
+  c.onpointermove = e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = Math.min(1, (e.clientY - r.top) / f.offsetHeight);
+    f.style.setProperty('--ry', `${((x - .5) * 24).toFixed(1)}deg`); f.style.setProperty('--rx', `${((.5 - y) * 16).toFixed(1)}deg`);
+    f.style.setProperty('--gx', `${x * 100}%`); f.style.setProperty('--gy', `${y * 100}%`); };
   c.onmouseenter = () => { on = true; setTimeout(() => { if (!on) return;
     if (!v) { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; c.querySelector('img').after(v); }
     clip(c.dataset.id).then(u => { if (!on) return; if (v.src !== u) v.src = u; v.play().then(() => on && c.classList.add('playing')).catch(() => {}); });
   }, 180); };
-  c.onmouseleave = () => { on = false; c.classList.remove('playing'); if (v) v.pause(); };
+  c.onmouseleave = () => { on = false; f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); c.classList.remove('playing'); if (v) v.pause(); };
 });
 
 // player

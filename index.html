@@ -242,7 +242,7 @@ footer { padding-block: 40px 56px; display: flex; flex-wrap: wrap; gap: 12px; ju
         <a class="btn" href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener">@mdmotion.in ↗</a>
       </div>
       <div class="specs" aria-label="Delivery specs">
-        <span><b id="count">48</b> reels below</span>
+        <span><b id="count">76</b> reels below</span>
         <span><b>1080×1920</b> · 9:16</span>
         <span><b>-14 LUFS</b> mixed</span>
         <span><b>AE</b> · Premiere · Claude AI</span>
@@ -255,7 +255,7 @@ footer { padding-block: 40px 56px; display: flex; flex-wrap: wrap; gap: 12px; ju
 
   <section class="wrap" id="work">
     <div class="work-head">
-      <h2>The work<span id="shown">48 clips</span></h2>
+      <h2>The work<span id="shown">76 clips</span></h2>
       <div class="chips" role="group" aria-label="Filter by type" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -302,9 +302,38 @@ const CATS = {
   podcast: 'Podcast & talking head',
   ba: 'Before / After',
   motion: 'Motion graphics',
-  brand: 'Brands & businesses'
+  brand: 'Brands & businesses',
+  client: 'Client talking heads'
 };
 const WORK = [
+  ['ah-looseskin', 'Loose Skin After Weight Loss', 'client', 54.2, 'Dr. Arjun Handa · reaction video'],
+  ['ah-butt', 'Can These Increase Butt Size?', 'client', 73.3, 'Dr. Arjun Handa · yes or no'],
+  ['ah-tummy', 'Tummy Tuck: Myth vs Fact', 'client', 88.9, 'Dr. Arjun Handa · myth vs fact'],
+  ['ah-breast', 'Breast Reduction: Myth vs Fact', 'client', 92.2, 'Dr. Arjun Handa · myth vs fact'],
+  ['ah-stretch', 'Pregnancy Stretch Marks', 'client', 80.0, 'Dr. Arjun Handa · B-roll cards'],
+  ['ah-ozempic', 'Ozempic Is Not a Shortcut', 'client', 65.7, 'Dr. Arjun Handa · explainer'],
+  ['dm-grey', 'Can Grey Hair Turn Black?', 'client', 66.3, 'Dr Mayank · hair clinic'],
+  ['dm-tier', 'Hair Fall Solutions Tier List', 'client', 29.8, 'Dr Mayank · tier list'],
+  ['dm-shampoo', 'Choose the Right Shampoo', 'client', 62.9, 'Dr Mayank · hair clinic'],
+  ['dm-donor', 'Does the Donor Area Go Bald?', 'client', 66.6, 'Dr Mayank · 3D B-roll'],
+  ['dm-salman', 'Salman Khan\'s Hair Transplant', 'client', 83.9, 'Dr Mayank · reaction'],
+  ['rg-sales', 'What Makes a Good Salesperson', 'client', 47.6, 'RealtorGeet · title bar captions'],
+  ['rg-floor', 'South Delhi Independent Floors', 'client', 65.8, 'RealtorGeet · real estate'],
+  ['rg-cities', 'Buy vs Don\'t Buy Cities', 'client', 77.8, 'RealtorGeet · buy vs don\'t buy table'],
+  ['rg-rating', 'Rating ₹1 Crore Investments', 'client', 97.1, 'RealtorGeet · rating cards'],
+  ['rg-marwari', 'Why Marwaris Love Real Estate', 'client', 68.2, 'RealtorGeet · title bar captions'],
+  ['dt-rates', 'Don\'t Decrease Your Rates', 'client', 74.3, 'DT · doctor marketing'],
+  ['dt-adtypes', '3 Types of Ads for Doctors', 'client', 58.1, 'DT · doctor marketing'],
+  ['dt-location', 'Clinic Location Matters', 'client', 77.8, 'DT · doctor marketing'],
+  ['dt-ads', 'Doctors Should Run Ads Like This', 'client', 72.7, 'DT · doctor marketing'],
+  ['dt-ruin', '3 Mistakes That Ruin a Practice', 'client', 115.6, 'DT · doctor marketing'],
+  ['tt-nextgen', 'A Message to Employees', 'client', 94.2, 'TT · workplace talk, movie B-roll'],
+  ['tt-productivity', 'Productivity vs Location', 'client', 54.4, 'TT · workplace talk, movie B-roll'],
+  ['tt-wfh', 'Why Employees Want Freedom', 'client', 55.2, 'TT · workplace talk, movie B-roll'],
+  ['tt-attitude', 'Attitude vs Experience', 'client', 67.4, 'TT · workplace talk, movie B-roll'],
+  ['tt-fired', 'Never Hire Such People', 'client', 40.3, 'TT · workplace talk, movie B-roll'],
+  ['tt-accountant', 'The Most Dangerous Employee', 'client', 52.1, 'TT · workplace talk, movie B-roll'],
+  ['tt-morale', 'How to Destroy Employee Morale', 'client', 63.6, 'TT · workplace talk, movie B-roll'],
   ['viral', 'Anton Viral Cut', 'podcast', 13.0, 'Long talk cut to a 13 s hook'],
   ['money', 'Green Money Counter', 'podcast', 10.0, 'AI presenter · flying notes & live counters'],
   ['hiring', 'MD Motion · We\'re Hiring', 'motion', 11.8, 'Yellow glitch titles · hologram intro'],

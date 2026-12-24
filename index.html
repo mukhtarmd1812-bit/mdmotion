@@ -286,8 +286,8 @@ const mmss = s => `${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).pa
 const COLS = WORK.length / 2, STEP = 360 / COLS, arc = $('arc'), ring = $('ring'), small = innerWidth < 700;
 ring.innerHTML = WORK.map(([id], i) => `<div class="tile" data-id="${id}" style="--a:${-(i % COLS) * STEP}deg;--y:${i < COLS ? '0px' : 'calc(var(--w)*1.85)'};background-position:${(i % 10) / 9 * 100}% ${Math.floor(i / 10) / 7 * 100}%"></div>`).join('');
 arc.insertAdjacentHTML('beforeend', PHOTO ? `<div class="main" id="main" style="cursor:default"><img src="${PHOTO}" alt="Mukhtar, video editor"><span>Mukhtar<small>MD Motion</small></span></div>`
-  : `<button class="main" id="main" data-id="luxe" aria-label="Play Luxe Behind-Head"><video poster="media/luxe.jpg" muted loop playsinline></video></button>`);
-if (!PHOTO && !calm) clip('luxe').then(u => { const m = $('main').firstChild; m.muted = true; m.src = u; m.play().catch(() => {}); });
+  : `<button class="main" id="main" data-id="gold" aria-label="Play Gold Hero"><video poster="media/gold.jpg" muted loop playsinline></video></button>`);
+if (!PHOTO && !calm) clip('gold').then(u => { const m = $('main').firstChild; m.ontimeupdate = () => { if (m.currentTime > 4.6) m.currentTime = 0; }; m.muted = true; m.src = u; m.play().catch(() => {}); });
 const tiles = [...ring.children], minis = {};
 const mini = id => minis[id] ||= fetch(`media/p/${id}.mp4`).then(r => r.blob()).then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
 const SEE = 58, PLAY = calm ? -1 : small ? 16 : 44;

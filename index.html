@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD Motion</title>
-<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 74 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. Black, cinematic 3D site: a turning cylinder of playing reels you can drag, tilting cards and a red contact section.">
+<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 74 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. By Mukhtar, video editor and videographer. Black, cinematic 3D site: a turning cylinder of playing reels you can drag, tilting cards and a red contact section.">
 <meta name="description" content="MD Motion: reels, podcast clips, brand promos and ads, edited by Mukhtar.">
 <meta property="og:title" content="MD Motion | Video editor">
 <meta property="og:description" content="Raw clips in. Scroll-stoppers out. Reels edited by Mukhtar.">
@@ -50,7 +50,7 @@ main{overflow-x:clip}
 h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spacing:-.04em}
 .lede{color:var(--soft);font-size:18px;max-width:38em;margin:10px auto 20px;text-wrap:balance}
 .say .row{justify-content:center}
-.arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;clip-path:inset(-80px 0 3px);min-height:calc(var(--w)*6.5);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;clip-path:inset(-80px 0 3px);min-height:calc(var(--w)*6.5);margin-top:clamp(78px,6.2vw,130px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arc.drag{cursor:grabbing}
 .arc::before,.arc::after{content:"";position:absolute;z-index:3;pointer-events:none}
 .arc::before{inset:-80px 0 0;-webkit-mask:linear-gradient(transparent,#000 170px);mask:linear-gradient(transparent,#000 170px);background:linear-gradient(90deg,var(--bg),transparent 17%,transparent 83%,var(--bg))}
@@ -112,12 +112,14 @@ h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spac
 footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
 .film{background:#08080a}.film video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
-.open{position:relative;z-index:0;display:block;width:min(60vw,980px);height:clamp(230px,min(26vw,40vh),420px);margin:0 auto -10px;object-fit:cover;mix-blend-mode:lighten;
+.open{position:relative;z-index:0;display:block;width:min(38vw,730px);left:-3vw;height:clamp(230px,26vw,440px);margin:0 auto -10px;object-fit:cover;mix-blend-mode:lighten;
   -webkit-mask:linear-gradient(transparent,#000 26%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 26%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
 .hero::before{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(var(--bg),transparent)}
 .me{position:absolute;z-index:1;pointer-events:none;height:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.stand{left:max(-1.5vw,calc(50vw - 860px));top:18px;width:min(36.5vw,600px)}
-.desk{right:0;top:18px;width:min(37vw,610px)}
+.stand{left:max(-2vw,calc(50vw - 850px));top:6px;width:min(31.5vw,540px)}
+.desk{right:max(-5vw,calc(50vw - 1010px));top:24px;width:min(46.5vw,800px)}
+.id{position:absolute;z-index:3;left:max(var(--gut),calc(50vw - 660px));top:min(33.4vw,585px);margin:0;text-align:left;text-shadow:0 1px 14px #000;font-size:clamp(14px,1.15vw,18px);line-height:1.45;color:#d6d3cf}
+.id b{display:block;font:600 clamp(28px,2.9vw,46px)/1.1 var(--display);letter-spacing:-.035em;color:#fff;margin-bottom:8px}
 .film{background:linear-gradient(var(--deep),#3a0710 90px,#08080a 260px)!important;padding-top:150px}
 .film video{-webkit-mask:linear-gradient(transparent,#000 26%,#000 76%,transparent);mask:linear-gradient(transparent,#000 26%,#000 76%,transparent)}
 @media(max-aspect-ratio:1/1){.film video{height:min(128vw,82vh)}}
@@ -135,10 +137,10 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
-  .open{width:100%;height:40vw;margin-bottom:0}
+  .open{left:0;width:100%;height:40vw;margin-bottom:0}
   .hero{background:radial-gradient(120% 92vw at 50% 42vw,#4a0813,#22050b 50%,transparent),var(--bg)}
-  .stand{left:-5vw;top:26vw;width:57vw}.desk{top:27vw;width:58vw}
-  .say{padding-top:60vw}
+  .stand{left:-9vw;top:33vw;width:60vw}.desk{right:-13vw;top:42vw;width:80vw}
+  .arc{margin-top:40px}.id{position:relative;left:0;top:0;text-align:center;padding:66vw var(--gut) 14px;font-size:16px}.id br{display:none}.id b{font-size:34px}
 }
 @media(max-width:600px){
   .contact span{display:none}.contact .in{justify-content:space-between;column-gap:14px}
@@ -165,10 +167,10 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 <main id="top">
 <section class="hero">
   <video class="open" data-film="intro" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <img class="me stand" src="media/me-stand.webp" width="680" height="970" alt="Mukhtar, video editor">
-  <img class="me desk" src="media/me-desk.webp" width="1084" height="1408" alt="Mukhtar editing a video at his desk">
+  <img class="me stand" src="media/me-camera.webp" width="1204" height="1626" alt="Mukhtar holding a camera on a gimbal">
+  <img class="me desk" src="media/me-editor.webp" width="1716" height="1114" alt="Mukhtar editing a video at his desk">
+  <p class="id"><b>Mukhtar</b>Video editor<br> <span>&amp;</span> videographer</p>
   <div class="say">
-    <p class="who"><b>Mukhtar</b>, video editor, India</p>
     <h1>Raw clips in. Scroll&#8209;stoppers out.</h1>
     <p class="lede">Talking heads, podcasts, brand promos and ads, with motion captions, colour grading and After Effects graphics that hold attention.</p>
     <div class="row"><a class="btn" href="#work">Watch the work</a><a class="btn line" href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener">@mdmotion.in</a></div>

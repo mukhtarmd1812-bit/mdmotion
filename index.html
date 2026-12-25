@@ -44,7 +44,7 @@ nav{display:flex;gap:30px;font-size:15px}nav a{color:var(--soft);padding:10px 0}
 
 main{overflow-x:clip}
 .hero{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;text-align:center;
-  background:var(--bg)}
+  background:radial-gradient(74% 520px at 50% 220px,#4a0813,#22050b 48%,transparent 100%),var(--bg)}
 .say{position:relative;z-index:2;padding:0 var(--gut)}
 .who{color:var(--soft);font-size:17px;margin:0 0 12px}.who b{color:var(--ink);font-weight:600}
 h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spacing:-.04em}
@@ -53,7 +53,7 @@ h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spac
 .arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;clip-path:inset(-80px 0 3px);min-height:calc(var(--w)*6.5);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arc.drag{cursor:grabbing}
 .arc::before,.arc::after{content:"";position:absolute;z-index:3;pointer-events:none}
-.arc::before{inset:-70px 0 0;background:linear-gradient(90deg,var(--bg),transparent 17%,transparent 83%,var(--bg))}
+.arc::before{inset:-80px 0 0;-webkit-mask:linear-gradient(transparent,#000 170px);mask:linear-gradient(transparent,#000 170px);background:linear-gradient(90deg,var(--bg),transparent 17%,transparent 83%,var(--bg))}
 .arc::after{inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--bg) 92%)}
 .ring{position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform}
 .tile{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.7778);margin-left:calc(var(--w)*-.5);border-radius:8px;overflow:hidden;background:var(--panel) url(media/p/atlas.jpg) 0 0/1000% 800%;backface-visibility:hidden;cursor:pointer;
@@ -112,8 +112,12 @@ h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spac
 footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
 .film{background:#08080a}.film video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
-.open{display:block;width:100%;height:clamp(230px,min(27vw,40vh),440px);object-fit:cover;margin-bottom:-14px;
-  -webkit-mask:linear-gradient(transparent,#000 24%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.open{position:relative;z-index:0;display:block;width:min(60vw,980px);height:clamp(230px,min(26vw,40vh),420px);margin:0 auto -10px;object-fit:cover;mix-blend-mode:lighten;
+  -webkit-mask:linear-gradient(transparent,#000 26%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 26%,#000 74%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(var(--bg),transparent)}
+.me{position:absolute;z-index:1;pointer-events:none;height:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.stand{left:max(-1.5vw,calc(50vw - 860px));top:18px;width:min(36.5vw,600px)}
+.desk{right:0;top:18px;width:min(37vw,610px)}
 .film{background:linear-gradient(var(--deep),#3a0710 90px,#08080a 260px)!important;padding-top:150px}
 .film video{-webkit-mask:linear-gradient(transparent,#000 26%,#000 76%,transparent);mask:linear-gradient(transparent,#000 26%,#000 76%,transparent)}
 @media(max-aspect-ratio:1/1){.film video{height:min(128vw,82vh)}}
@@ -130,10 +134,16 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
   .serv ul{display:flex;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding:10px var(--gut) 44px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.serv li{flex:0 0 min(64vw,270px);scroll-snap-align:start;transform:rotateY(12deg)}
   .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:860px){
+  .open{width:100%;height:40vw;margin-bottom:0}
+  .hero{background:radial-gradient(120% 92vw at 50% 42vw,#4a0813,#22050b 50%,transparent),var(--bg)}
+  .stand{left:-5vw;top:26vw;width:57vw}.desk{top:27vw;width:58vw}
+  .say{padding-top:60vw}
+}
 @media(max-width:600px){
   .contact span{display:none}.contact .in{justify-content:space-between;column-gap:14px}
   .contact a{font-size:13px}
-  .hero{min-height:0}.open{height:56vw}.arc{--w:27vw;flex:none;height:164vw;min-height:0;margin-top:22px}.say{padding-top:26px}.lede{font-size:16px}
+  .hero{min-height:0}.arc{--w:27vw;flex:none;height:164vw;min-height:0;margin-top:22px}.lede{font-size:16px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card b{font-size:15px}
   .ways{grid-template-columns:minmax(0,1fr)}.top3{grid-template-columns:minmax(0,1fr);gap:10px}.solid{height:210px}.solid div{font-size:170px}
 }
@@ -155,6 +165,8 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 <main id="top">
 <section class="hero">
   <video class="open" data-film="intro" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <img class="me stand" src="media/me-stand.webp" width="680" height="970" alt="Mukhtar, video editor">
+  <img class="me desk" src="media/me-desk.webp" width="1084" height="1408" alt="Mukhtar editing a video at his desk">
   <div class="say">
     <p class="who"><b>Mukhtar</b>, video editor, India</p>
     <h1>Raw clips in. Scroll&#8209;stoppers out.</h1>
@@ -361,6 +373,11 @@ arc.onclick = e => { const t = e.target.closest('[data-id]'); if (t && moved < 8
 arc.ondragstart = () => false;
 if (matchMedia('(hover: hover)').matches && !calm) {
   arc.onpointerenter = () => over = true;
+  document.querySelector('.hero').addEventListener('pointermove', e => {   // the two pictures sit at different depths
+    const x = e.clientX / innerWidth - .5;
+    document.querySelector('.stand').style.transform = `translate3d(${(-x * 22).toFixed(1)}px,0,0)`;
+    document.querySelector('.desk').style.transform = `translate3d(${(12 - x * 24).toFixed(1)}px,0,0)`;
+  });
   arc.onpointerleave = () => over = false;
 }
 // solid MD logo: stacked slices, white face in front

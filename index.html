@@ -43,25 +43,25 @@ nav{display:flex;gap:30px;font-size:15px}nav a{color:var(--soft);padding:10px 0}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
 main{overflow-x:clip}
-.hero{position:relative;overflow:hidden;min-height:clamp(640px,calc(100vh - 119px),1080px);display:flex;flex-direction:column;text-align:center;
-  background:radial-gradient(60% 46% at 50% 78%,#4d0915,transparent 72%)}
-.say{position:relative;z-index:2;padding:clamp(20px,4.2vh,48px) var(--gut) 0}
+.hero{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;text-align:center;
+  background:var(--bg)}
+.say{position:relative;z-index:2;padding:0 var(--gut)}
 .who{color:var(--soft);font-size:17px;margin:0 0 12px}.who b{color:var(--ink);font-weight:600}
-h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spacing:-.045em}
-.lede{color:var(--soft);font-size:18px;max-width:38em;margin:16px auto 22px;text-wrap:balance}
+h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spacing:-.04em}
+.lede{color:var(--soft);font-size:18px;max-width:38em;margin:10px auto 20px;text-wrap:balance}
 .say .row{justify-content:center}
-.arc{--w:clamp(112px,min(9.6vw,17.2vh),190px);--r:calc(var(--w)*6.5);position:relative;flex:1;min-height:calc(var(--w)*4.1);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;min-height:calc(var(--w)*6.2);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arc.drag{cursor:grabbing}
+.arc::before,.arc::after{content:"";position:absolute;z-index:3;pointer-events:none}
+.arc::before{inset:-70px 0 0;background:linear-gradient(90deg,var(--bg),transparent 17%,transparent 83%,var(--bg))}
+.arc::after{inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--bg) 92%)}
 .ring{position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform}
 .tile{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.7778);margin-left:calc(var(--w)*-.5);border-radius:8px;overflow:hidden;background:var(--panel) url(media/p/atlas.jpg) 0 0/1000% 800%;backface-visibility:hidden;cursor:pointer;
   transform:rotateY(var(--a)) translate3d(0,var(--y),calc(var(--r)*-1))}
-.tile video,.main video,.main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tile::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.26);transition:opacity .25s}
 .tile:hover::after{opacity:0}.tile:hover{box-shadow:inset 0 0 0 3px #fff}
-.main{position:absolute;left:50%;top:calc(var(--w)*.1);width:calc(var(--w)*1.98);aspect-ratio:9/16;margin-left:calc(var(--w)*-.99);padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 90px 10px #000;transform:translateZ(calc(var(--w)*.5)) rotateX(var(--mx,0deg)) rotateY(var(--my,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.main span{position:absolute;inset:auto 0 0;padding:60px 16px 14px;text-align:left;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-.main small{display:block;font-weight:400;font-size:14px;color:#d8d6d2}
-.hint{margin:0;padding:14px var(--gut) 20px;color:var(--soft);font-size:14px}
+.hint{margin:0;padding:6px var(--gut) 20px;color:var(--soft);font-size:14px}
 
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
 .head p{margin:0;color:var(--soft);max-width:30em}
@@ -109,9 +109,11 @@ h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spac
 footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
 .film{background:#08080a}.film video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
-.film.slim video{height:min(38vw,62vh)}
-@media(max-aspect-ratio:1/1){.film video{height:min(128vw,82vh)}.film.slim video{height:min(84vw,60vh)}}
-.glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;pointer-events:none}
+.open{display:block;width:100%;height:clamp(230px,min(27vw,40vh),440px);object-fit:cover;margin-bottom:-14px;
+  -webkit-mask:linear-gradient(transparent,#000 24%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.film{background:linear-gradient(var(--deep),#3a0710 90px,#08080a 260px)!important;padding-top:150px}
+.film video{-webkit-mask:linear-gradient(transparent,#000 26%,#000 76%,transparent);mask:linear-gradient(transparent,#000 26%,#000 76%,transparent)}
+@media(max-aspect-ratio:1/1){.film video{height:min(128vw,82vh)}}
 .arc,.hint{z-index:1}.hint{position:relative}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.95);display:grid;place-items:center;padding:16px}
 .lb video{display:block;height:min(80vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;margin:auto}
@@ -128,7 +130,7 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 @media(max-width:600px){
   .contact span{display:none}.contact .in{justify-content:space-between;column-gap:14px}
   .contact a{font-size:13px}
-  .hero{min-height:0}.arc{--w:29vw;flex:none;height:119vw;min-height:0;margin-top:22px}.say{padding-top:26px}.lede{font-size:16px}
+  .hero{min-height:0}.open{height:56vw}.arc{--w:27vw;flex:none;height:164vw;min-height:0;margin-top:22px}.say{padding-top:26px}.lede{font-size:16px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card b{font-size:15px}
   .ways{grid-template-columns:minmax(0,1fr)}.top3{grid-template-columns:minmax(0,1fr);gap:10px}.solid{height:210px}.solid div{font-size:170px}
 }
@@ -149,14 +151,14 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 
 <main id="top">
 <section class="hero">
-  <video class="glow" data-film="glow" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="open" data-film="intro" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="say">
     <p class="who"><b>Mukhtar</b>, video editor, India</p>
     <h1>Raw clips in. Scroll&#8209;stoppers out.</h1>
     <p class="lede">Talking heads, podcasts, brand promos and ads, with motion captions, colour grading and After Effects graphics that hold attention.</p>
     <div class="row"><a class="btn" href="#work">Watch the work</a><a class="btn line" href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener">@mdmotion.in</a></div>
   </div>
-  <div class="arc" id="arc"><div class="ring" id="ring" aria-hidden="true"></div></div>
+  <div class="arc" id="arc"></div>
   <p class="hint">Drag to spin the gallery. Tap a reel to watch it.</p>
 </section>
 
@@ -166,8 +168,6 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn line" id="more"></button></div>
 </div></section>
-
-<section class="film slim" aria-hidden="true"><video data-film="intro" muted loop playsinline preload="none"></video></section>
 
 <section class="band serv" id="services"><div class="in">
   <h2>What I edit</h2>
@@ -201,8 +201,6 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 
 <script>
 {
-// Put a portrait at media/mukhtar.jpg and set PHOTO to 'media/mukhtar.jpg': it becomes the large centre picture.
-const PHOTO = '';
 const CATS = {podcast:'Talking heads',doctor:'Doctors',estate:'Real estate',brand:'Brands',motion:'Motion graphics',ba:'Before / after'};
 const WORK = [
   ["viral", "Anton Viral Cut", "podcast", 13, "Long talk cut to a 13 s hook"],
@@ -282,7 +280,7 @@ const WORK = [
   ["propglass", "Builder Floor · Glass", "estate", 27.7, "Real estate · glass 3D"],
   ["aroma-focus", "Aroma · Focus Pull", "brand", 14.4, "Lounge promo · rack focus"]
 ];
-const $ = id => document.getElementById(id), FIRST = 24;
+const $ = id => document.getElementById(id), FIRST = 8;
 const byId = Object.fromEntries(WORK.map(w => [w[0], w]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -292,19 +290,23 @@ const clip = id => blobs[id] ||= fetch(`media/${id}.mp4`).then(r => { if (!r.ok)
   .then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'}))).catch(() => `media/${id}.mp4`);
 const mmss = s => `${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
 
-// hero: every reel stands on the inside of a slowly turning cylinder, two rows high
-const COLS = WORK.length / 2, STEP = 360 / COLS, arc = $('arc'), ring = $('ring'), small = innerWidth < 700;
-ring.innerHTML = WORK.map(([id], i) => `<div class="tile" data-id="${id}" style="--a:${-(i % COLS) * STEP}deg;--y:${i < COLS ? '0px' : 'calc(var(--w)*1.85)'};background-position:${(i % 10) / 9 * 100}% ${Math.floor(i / 10) / 7 * 100}%"></div>`).join('');
-arc.insertAdjacentHTML('beforeend', PHOTO ? `<div class="main" id="main" style="cursor:default"><img src="${PHOTO}" alt="Mukhtar, video editor"><span>Mukhtar<small>MD Motion</small></span></div>`
-  : `<button class="main" id="main" data-id="gold" aria-label="Play Gold Hero"><video poster="media/gold.jpg" muted loop playsinline></video></button>`);
-if (!PHOTO && !calm) clip('gold').then(u => { const m = $('main').firstChild; m.ontimeupdate = () => { if (m.currentTime > 4.6) m.currentTime = 0; }; m.muted = true; m.src = u; m.play().catch(() => {}); });
-const tiles = [...ring.children], minis = {};
+// hero: three rings of reels, one above the other; the middle one turns the other way.
+// The third ring repeats the first, half a turn away, so the same reel is never in view twice
+const COLS = WORK.length / 2, STEP = 360 / COLS, arc = $('arc'), small = innerWidth < 700;
+const DIR = [1, -1, 1], turn = [0, 0, 0];
+const rings = DIR.map((_, r) => {
+  const el = document.createElement('div'); el.className = 'ring'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = Array.from({length: COLS}, (_, c) => { const i = r === 1 ? COLS + c : (c + (r ? COLS / 2 : 0)) % COLS;
+    return `<div class="tile" data-id="${WORK[i][0]}" style="--a:${-c * STEP}deg;--y:calc(var(--w)*${r * 1.86});background-position:${(i % 10) / 9 * 100}% ${Math.floor(i / 10) / 7 * 100}%"></div>`; }).join('');
+  arc.append(el); return {el, tiles: [...el.children], mark: null};
+});
+const minis = {};
 const mini = id => minis[id] ||= fetch(`media/p/${id}.mp4`).then(r => r.blob()).then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
 const SEE = 58, PLAY = calm ? -1 : small ? 20 : 50;
-let turn = 0, speed = 0, last = 0, mark = null, live = true, grab = null, moved = 0, over = false;
-function stage() {   // hide what is behind the camera, run the preview loops of everything in front
-  tiles.forEach((t, i) => {
-    const c = i % COLS, d = Math.abs(((c * STEP - turn) % 360 + 540) % 360 - 180);
+let speed = [0, 0, 0], last = 0, live = true, grab = null, moved = 0, over = false;
+function stage(r) {   // hide what is behind the camera, run the preview loops of everything in front
+  rings[r].tiles.forEach((t, c) => {
+    const d = Math.abs(((c * STEP - turn[r]) % 360 + 540) % 360 - 180);
     t.style.visibility = d < SEE ? '' : 'hidden';
     const run = live && d < PLAY;
     if (run === !!t.run) return;
@@ -318,18 +320,20 @@ function stage() {   // hide what is behind the camera, run the preview loops of
 }
 function spin(now) {
   const dt = Math.min(now - last, 50); last = now;
-  if (!grab) { const rest = calm ? 0 : over ? .0012 : .0045; speed += (rest - speed) * Math.min(1, dt / 500); turn += speed * dt; }
-  ring.style.transform = `translateZ(var(--r)) rotateY(${turn.toFixed(3)}deg)`;
-  const m = Math.floor(turn / STEP); if (m !== mark) { mark = m; stage(); }
+  rings.forEach((g, r) => {
+    if (!grab) { const rest = calm ? 0 : DIR[r] * (over ? .0012 : .0045); speed[r] += (rest - speed[r]) * Math.min(1, dt / 500); turn[r] += speed[r] * dt; }
+    g.el.style.transform = `translateZ(var(--r)) rotateY(${turn[r].toFixed(3)}deg)`;
+    const m = Math.floor(turn[r] / STEP); if (m !== g.mark) { g.mark = m; stage(r); }
+  });
   if (live) requestAnimationFrame(spin);
 }
-new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; stage(); if (live && !was) requestAnimationFrame(spin); }).observe(arc);
+new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; DIR.forEach((_, r) => stage(r)); if (live && !was) requestAnimationFrame(spin); }).observe(arc);
 requestAnimationFrame(spin);
-arc.onpointerdown = e => { grab = {x:e.clientX, t:performance.now()}; moved = 0; speed = 0; arc.classList.add('drag'); };
+arc.onpointerdown = e => { grab = {x:e.clientX, t:performance.now()}; moved = 0; speed = [0, 0, 0]; arc.classList.add('drag'); };
 addEventListener('pointermove', e => {
   if (!grab) return;
   const dx = e.clientX - grab.x, n = performance.now(), k = 60 / innerWidth; moved += Math.abs(dx);
-  turn -= dx * k; speed = -dx * k / Math.max(n - grab.t, 8); grab = {x:e.clientX, t:n};
+  const sp = -dx * k / Math.max(n - grab.t, 8); turn.forEach((_, r) => { turn[r] -= dx * k; speed[r] = sp; }); grab = {x:e.clientX, t:n};
 });
 const drop = () => { grab = null; arc.classList.remove('drag'); };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
@@ -338,10 +342,6 @@ arc.ondragstart = () => false;
 if (matchMedia('(hover: hover)').matches && !calm) {
   arc.onpointerenter = () => over = true;
   arc.onpointerleave = () => over = false;
-  document.querySelector('.hero').onpointermove = e => {
-    $('main').style.setProperty('--my', `${((e.clientX / innerWidth - .5) * 26).toFixed(1)}deg`);
-    $('main').style.setProperty('--mx', `${((.5 - e.clientY / innerHeight) * 12).toFixed(1)}deg`);
-  };
 }
 // solid MD logo: stacked slices, white face in front
 const N = 18; $('solid').firstChild.innerHTML = Array.from({length:N}, (_, i) => `<i style="transform:translateZ(${(i - N / 2) * 2.2}px)">MD</i>`).join('');
@@ -352,14 +352,14 @@ let cat = 'all', all = false;
 $('tabs').innerHTML = [['all','All'], ...Object.entries(CATS)].map(([k,l]) =>
   `<button data-k="${k}">${l}<i>${k === 'all' ? WORK.length : WORK.filter(w => w[2] === k).length}</i></button>`).join('');
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.k; all = false; draw(); } };
-$('more').onclick = () => { all = true; draw(); };
+$('more').onclick = () => { all = !all; draw(); if (!all) $('work').scrollIntoView(); };
 $('grid').innerHTML = WORK.map(([id,t,c,d,n]) =>
   `<button class="card" data-id="${id}" data-c="${c}" aria-label="Play ${t}"><div class="frame"><img src="media/${id}.jpg" alt="" loading="lazy"><time>${mmss(d)}</time></div><b>${t}</b><small>${n}</small></button>`).join('');
 const cards = [...$('grid').children];
 function draw() {
   let n = 0;
   cards.forEach(c => { const m = cat === 'all' || c.dataset.c === cat; if (m) n++; c.hidden = !m || (!all && n > FIRST); });
-  $('more').hidden = all || n <= FIRST; $('more').textContent = `Show all ${n} reels`;
+  $('more').hidden = n <= FIRST; $('more').textContent = all ? 'See less' : 'See more';
   $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cat));
 }
 draw();
@@ -378,12 +378,12 @@ cards.forEach(c => {
   c.onmouseleave = () => { on = false; f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); c.classList.remove('playing'); if (v) v.pause(); };
 });
 
-// looping films: the glow behind the headline, the intro and the outro. Each runs non-stop while it is on screen
+// looping films: the intro at the top and the outro at the end. Each runs non-stop while it is on screen
 const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'v' : 'h';
 const films = new IntersectionObserver(es => es.forEach(({target:f, isIntersecting}) => {
   if (!isIntersecting) return f.pause();
   const name = f.dataset.film;
-  (f.ready ||= fetch(`media/${name === 'glow' ? name : name + '-' + shape}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); })
+  (f.ready ||= fetch(`media/${name}-${name === 'intro' && innerWidth > 600 ? 'h' : shape}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); })
     .then(b => { f.src = URL.createObjectURL(new Blob([b], {type:'video/mp4'})); }))
     .then(() => { f.muted = true; if (calm) f.currentTime = 3.5; else f.play().catch(() => {}); }).catch(() => {});
 }), {rootMargin:'200px'});

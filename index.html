@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD Motion</title>
-<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 76 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. Black, cinematic 3D site: a turning cylinder of playing reels you can drag, tilting cards and a red contact section.">
+<meta name="claude:search" content="Video editing portfolio of MD Motion, by Mukhtar. Watch 74 vertical reels: talking heads, doctor and clinic videos, real estate, brand promos, motion graphics and before/after edits. Filter by type, tap a reel to play it with sound, and get in touch by WhatsApp, phone, email or Instagram. Black, cinematic 3D site: a turning cylinder of playing reels you can drag, tilting cards and a red contact section.">
 <meta name="description" content="MD Motion: reels, podcast clips, brand promos and ads, edited by Mukhtar.">
 <meta property="og:title" content="MD Motion | Video editor">
 <meta property="og:description" content="Raw clips in. Scroll-stoppers out. Reels edited by Mukhtar.">
@@ -50,7 +50,7 @@ main{overflow-x:clip}
 h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spacing:-.04em}
 .lede{color:var(--soft);font-size:18px;max-width:38em;margin:10px auto 20px;text-wrap:balance}
 .say .row{justify-content:center}
-.arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;min-height:calc(var(--w)*6.2);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc{--w:clamp(104px,min(8.6vw,15.6vh),176px);--r:calc(var(--w)*6.5);position:relative;flex:1;clip-path:inset(-80px 0 0);min-height:calc(var(--w)*6.5);margin-top:clamp(18px,3vh,34px);perspective:calc(var(--w)*7.4);perspective-origin:50% 12%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arc.drag{cursor:grabbing}
 .arc::before,.arc::after{content:"";position:absolute;z-index:3;pointer-events:none}
 .arc::before{inset:-70px 0 0;background:linear-gradient(90deg,var(--bg),transparent 17%,transparent 83%,var(--bg))}
@@ -61,7 +61,10 @@ h1{font-size:clamp(30px,3.7vw,60px);line-height:1.08;font-weight:500;letter-spac
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tile::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.26);transition:opacity .25s}
 .tile:hover::after{opacity:0}.tile:hover{box-shadow:inset 0 0 0 3px #fff}
-.hint{margin:0;padding:6px var(--gut) 20px;color:var(--soft);font-size:14px}
+.hint button{width:48px;height:48px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#26262a;cursor:pointer;transition:background .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.hint button:hover{background:#3a3a40}.hint button:active{transform:scale(.9)}
+.hint svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hint{display:flex;align-items:center;justify-content:center;gap:20px;margin:0;padding:6px var(--gut) 20px;color:var(--soft);font-size:14px}
 
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
 .head p{margin:0;color:var(--soft);max-width:30em}
@@ -159,7 +162,7 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
     <div class="row"><a class="btn" href="#work">Watch the work</a><a class="btn line" href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener">@mdmotion.in</a></div>
   </div>
   <div class="arc" id="arc"></div>
-  <p class="hint">Drag to spin the gallery. Tap a reel to watch it.</p>
+  <div class="hint"><button id="prev" aria-label="Previous reels"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.500 6.500"/></svg></button><span>Swipe to slide. Tap a reel to watch it.</span><button id="next" aria-label="Next reels"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div>
 </section>
 
 <section class="band" id="work"><div class="in">
@@ -175,7 +178,7 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
     <li><img src="media/luxe.jpg" alt="" loading="lazy"><div><h3>Talking heads and podcasts</h3><p>Hook-first cuts, word-timed captions, B-roll, zooms and a clean sound mix.</p></div></li>
     <li><img src="media/dm-tier.jpg" alt="" loading="lazy"><div><h3>Doctors and clinics</h3><p>Myth vs fact, tier lists, reactions and explainers with medical B-roll and clear on-screen titles.</p></div></li>
     <li><img src="media/rg-cities.jpg" alt="" loading="lazy"><div><h3>Real estate</h3><p>Listings, city comparisons and realtor reels with maps, tables and big numbers.</p></div></li>
-    <li><img src="media/vh-diwali.jpg" alt="" loading="lazy"><div><h3>Brands and ads</h3><p>Restaurant, retail and product promos, festive campaigns and short before/after ads for Instagram.</p></div></li>
+    <li><img src="media/vh-diwali.jpg" alt="" loading="lazy"><div><h3>Brands and ads</h3><p>Restaurant and product promos, festive campaigns and short before/after ads for Instagram.</p></div></li>
     <li><img src="media/hiring.jpg" alt="" loading="lazy"><div><h3>Motion graphics</h3><p>After Effects titles, 3D glass and kinetic type, screen animations and logo reveals.</p></div></li>
   </ul>
 </div></section>
@@ -209,7 +212,7 @@ const WORK = [
   ["rg-cities", "Buy vs Don't Buy Cities", "estate", 77.8, "RealtorGeet · buy vs don't buy table"],
   ["money", "Green Money Counter", "podcast", 10, "AI presenter · flying notes & live counters"],
   ["dm-tier", "Hair Fall Solutions Tier List", "doctor", 29.8, "Dr Mayank · tier list"],
-  ["gurugram", "Gurugram Sector 14", "estate", 73.6, "Real estate · every style in one reel"],
+  ["propglass", "Builder Floor · Glass", "estate", 27.7, "Real estate · glass 3D"],
   ["ba-gold", "Gold Hero · Before / After", "ba", 36.6, "Raw vs edit, same frames"],
   ["ravix", "Behind-Head Words", "podcast", 36.4, "Text tucked behind the speaker"],
   ["tt-morale", "How to Destroy Employee Morale", "podcast", 63.6, "TT · workplace talk, movie B-roll"],
@@ -236,48 +239,46 @@ const WORK = [
   ["ba-redsig", "Red Signature · Before / After", "ba", 51.2, "Raw vs edit · curved kinetic captions"],
   ["tt-wfh", "Why Employees Want Freedom", "podcast", 55.2, "TT · workplace talk, movie B-roll"],
   ["decoy", "Decoy Effect", "motion", 45, "Explainer · glass 3D"],
-  ["teal2", "Gurgaon Homes Ad", "estate", 46.3, "Real estate ad · map route & teal italic type"],
+  ["ah-tummy", "Tummy Tuck: Myth vs Fact", "doctor", 88.9, "Dr. Arjun Handa · myth vs fact"],
   ["redpill", "Red Pill Captions", "podcast", 20.5, "Product talk · red pill captions & icons"],
   ["ba-blue", "Clean Blue · Before / After", "ba", 50.9, "Raw vs edit · podcast UI overlays"],
-  ["ah-tummy", "Tummy Tuck: Myth vs Fact", "doctor", 88.9, "Dr. Arjun Handa · myth vs fact"],
-  ["cooking", "Editing Is Like Cooking", "motion", 15.3, "3D fly-through"],
   ["dm-shampoo", "Choose the Right Shampoo", "doctor", 62.9, "Dr Mayank · hair clinic"],
+  ["cooking", "Editing Is Like Cooking", "motion", 15.3, "3D fly-through"],
+  ["rg-sales", "What Makes a Good Salesperson", "estate", 47.6, "RealtorGeet · title bar captions"],
   ["gold", "Gold Hero", "podcast", 35.6, "Real estate · gold captions"],
   ["ba-darkred", "Dark Red · Before / After", "ba", 55.1, "Raw vs edit · dark grade"],
-  ["rg-sales", "What Makes a Good Salesperson", "estate", 47.6, "RealtorGeet · title bar captions"],
-  ["propfirm", "Prop Firm", "motion", 24.8, "Fintech UI motion"],
   ["dt-location", "Clinic Location Matters", "doctor", 77.8, "DT · doctor marketing"],
-  ["blue", "Clean Blue UI", "podcast", 49.9, "Podcast · UI overlays"],
+  ["propfirm", "Prop Firm", "motion", 24.8, "Fintech UI motion"],
   ["tt-attitude", "Attitude vs Experience", "podcast", 67.4, "TT · workplace talk, movie B-roll"],
-  ["realestate", "Crow River Listing", "estate", 34.8, "Land listing · map pins & big numbers"],
+  ["blue", "Clean Blue UI", "podcast", 49.9, "Podcast · UI overlays"],
+  ["teal2", "Gurgaon Homes Ad", "estate", 46.3, "Real estate ad · map route & teal italic type"],
   ["ba-limeneon", "Lime Neon · Before / After", "ba", 30.4, "Raw vs edit · realtor walk-and-talk"],
   ["startnow", "Start Now", "motion", 11, "Neon type reveal"],
-  ["limeglass", "Lime Glass", "podcast", 24.2, "Hinglish fitness podcast"],
   ["aroma-beat", "Aroma · Beat Sync", "brand", 14.4, "Lounge promo · cut to the beat"],
+  ["limeglass", "Lime Glass", "podcast", 24.2, "Hinglish fitness podcast"],
   ["ah-breast", "Breast Reduction: Myth vs Fact", "doctor", 92.2, "Dr. Arjun Handa · myth vs fact"],
   ["dm-donor", "Does the Donor Area Go Bald?", "doctor", 66.6, "Dr Mayank · 3D B-roll"],
   ["rg-floor", "South Delhi Independent Floors", "estate", 65.8, "RealtorGeet · real estate"],
-  ["limeneon", "Lime Neon", "podcast", 29.5, "Realtor walk-and-talk"],
   ["dt-ads", "Doctors Should Run Ads Like This", "doctor", 72.7, "DT · doctor marketing"],
+  ["limeneon", "Lime Neon", "podcast", 29.5, "Realtor walk-and-talk"],
   ["tt-fired", "Never Hire Such People", "podcast", 40.3, "TT · workplace talk, movie B-roll"],
+  ["realestate", "Crow River Listing", "estate", 34.8, "Land listing · map pins & big numbers"],
   ["ad-cafe", "Cafe Ad", "ba", 16, "Before / after · Teal Cafe"],
   ["kiku", "Kiku", "motion", 15, "3D character reel"],
   ["redsig", "Red Signature", "podcast", 50.2, "Curved kinetic captions"],
   ["vh-sizzler", "Veerji Haveli · Hey Siri", "brand", 44.8, "Restaurant · sizzler skit"],
-  ["prop3d", "Builder Floor · 3D", "estate", 27.7, "Real estate · 3D titles"],
   ["aroma-cine", "Aroma · Cinematic", "brand", 14.4, "Lounge promo · film look"],
   ["ah-stretch", "Pregnancy Stretch Marks", "doctor", 80, "Dr. Arjun Handa · B-roll cards"],
-  ["darkred", "Dark Red", "podcast", 54.1, "Podcast · dark grade"],
   ["dm-salman", "Salman Khan's Hair Transplant", "doctor", 83.9, "Dr Mayank · reaction"],
+  ["darkred", "Dark Red", "podcast", 54.1, "Podcast · dark grade"],
   ["rg-marwari", "Why Marwaris Love Real Estate", "estate", 68.2, "RealtorGeet · title bar captions"],
   ["dt-ruin", "3 Mistakes That Ruin a Practice", "doctor", 115.6, "DT · doctor marketing"],
   ["tt-accountant", "The Most Dangerous Employee", "podcast", 52.1, "TT · workplace talk, movie B-roll"],
-  ["vicky", "Vicky Mobile", "brand", 40.8, "Phone store promo · gifting skit"],
-  ["cleancut", "The Comfort Trap", "podcast", 23, "Mixed-type captions"],
   ["ad-crimson", "Creators Ad", "ba", 16, "Before / after · Crimson Orbit"],
+  ["cleancut", "The Comfort Trap", "podcast", 23, "Mixed-type captions"],
   ["applemotion", "Mask Slide-Up Reveal", "motion", 20.4, "Smooth text motion study"],
   ["vh-food", "Veerji Haveli · Bhook Lagi?", "brand", 22.6, "Food B-roll edit"],
-  ["propglass", "Builder Floor · Glass", "estate", 27.7, "Real estate · glass 3D"],
+  ["prop3d", "Builder Floor · 3D", "estate", 27.7, "Real estate · 3D titles"],
   ["aroma-focus", "Aroma · Focus Pull", "brand", 14.4, "Lounge promo · rack focus"]
 ];
 const $ = id => document.getElementById(id), FIRST = 8;
@@ -293,17 +294,18 @@ const mmss = s => `${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).pa
 // hero: three rings of reels, one above the other; the middle one turns the other way.
 // The third ring repeats the first, half a turn away, so the same reel is never in view twice
 const COLS = WORK.length / 2, STEP = 360 / COLS, arc = $('arc'), small = innerWidth < 700;
-const DIR = [1, -1, 1], turn = [0, 0, 0];
+const DIR = [1, -1, 1], turn = [0, 0, 0], drift = [0, 0, 0];
 const rings = DIR.map((_, r) => {
   const el = document.createElement('div'); el.className = 'ring'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = Array.from({length: COLS}, (_, c) => { const i = r === 1 ? COLS + c : (c + (r ? COLS / 2 : 0)) % COLS;
+  el.innerHTML = Array.from({length: COLS}, (_, c) => { const i = r === 1 ? COLS + c : (c + (r ? COLS >> 1 : 0)) % COLS;
     return `<div class="tile" data-id="${WORK[i][0]}" style="--a:${-c * STEP}deg;--y:calc(var(--w)*${r * 1.86});background-position:${(i % 10) / 9 * 100}% ${Math.floor(i / 10) / 7 * 100}%"></div>`; }).join('');
   arc.append(el); return {el, tiles: [...el.children], mark: null};
 });
 const minis = {};
 const mini = id => minis[id] ||= fetch(`media/p/${id}.mp4`).then(r => r.blob()).then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
 const SEE = 58, PLAY = calm ? -1 : small ? 20 : 50;
-let speed = [0, 0, 0], last = 0, live = true, grab = null, moved = 0, over = false;
+let last = 0, live = true, over = false, idle = 0, grab = null, moved = 0;
+let pos = 0, vel = 0, goal = 0, w = 1 / 450;   // the slide: one critically damped spring, in degrees and ms
 function stage(r) {   // hide what is behind the camera, run the preview loops of everything in front
   rings[r].tiles.forEach((t, c) => {
     const d = Math.abs(((c * STEP - turn[r]) % 360 + 540) % 360 - 180);
@@ -320,8 +322,13 @@ function stage(r) {   // hide what is behind the camera, run the preview loops o
 }
 function spin(now) {
   const dt = Math.min(now - last, 50); last = now;
+  const d = pos - goal, k = (vel + w * d) * dt, e = Math.exp(-w * dt);
+  vel = (vel - w * k) * e; pos = goal + (d + k) * e;
+  // the slow drift waits until the slide has settled, then eases back in
+  const still = !grab && Math.abs(goal - pos) < .4;
+  idle += ((calm || !still ? 0 : over ? .25 : 1) - idle) * Math.min(1, dt / (still ? 900 : 200));
   rings.forEach((g, r) => {
-    if (!grab) { const rest = calm ? 0 : DIR[r] * (over ? .0012 : .0045); speed[r] += (rest - speed[r]) * Math.min(1, dt / 500); turn[r] += speed[r] * dt; }
+    drift[r] += DIR[r] * .0045 * idle * dt; turn[r] = drift[r] + pos;
     g.el.style.transform = `translateZ(var(--r)) rotateY(${turn[r].toFixed(3)}deg)`;
     const m = Math.floor(turn[r] / STEP); if (m !== g.mark) { g.mark = m; stage(r); }
   });
@@ -329,14 +336,27 @@ function spin(now) {
 }
 new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; DIR.forEach((_, r) => stage(r)); if (live && !was) requestAnimationFrame(spin); }).observe(arc);
 requestAnimationFrame(spin);
-arc.onpointerdown = e => { grab = {x:e.clientX, t:performance.now()}; moved = 0; speed = [0, 0, 0]; arc.classList.add('drag'); };
+const deg = () => 57.3 / (6.5 * rings[0].tiles[0].offsetWidth);   // degrees per pixel, so reels stay under the finger
+arc.onpointerdown = e => { if (e.button) return; grab = {x: e.clientX, k: deg(), log: [[performance.now(), e.clientX]]}; moved = 0; goal = pos; vel = 0; w = 1 / 28; arc.classList.add('drag'); };
 addEventListener('pointermove', e => {
   if (!grab) return;
-  const dx = e.clientX - grab.x, n = performance.now(), k = 60 / innerWidth; moved += Math.abs(dx);
-  const sp = -dx * k / Math.max(n - grab.t, 8); turn.forEach((_, r) => { turn[r] -= dx * k; speed[r] = sp; }); grab = {x:e.clientX, t:n};
+  const dx = e.clientX - grab.x, n = performance.now(); grab.x = e.clientX; moved += Math.abs(dx); goal -= dx * grab.k;
+  grab.log.push([n, e.clientX]); while (grab.log.length > 2 && n - grab.log[0][0] > 90) grab.log.shift();
 });
-const drop = () => { grab = null; arc.classList.remove('drag'); };
+const drop = () => {
+  if (!grab) return;
+  const n = performance.now(), [t0, x0] = grab.log[0], resting = n - grab.log.at(-1)[0] > 70;
+  const v = resting || moved < 8 ? 0 : Math.max(-.16, Math.min(.16, -(grab.x - x0) * grab.k / Math.max(n - t0, 16)));
+  w = 1 / 480; vel = v; goal = pos + v / w;   // glides on from the finger's own speed and eases to a stop
+  grab = null; arc.classList.remove('drag');
+};
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+arc.addEventListener('wheel', e => {   // two-finger swipe on a trackpad
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  e.preventDefault(); w = 1 / 70; goal += e.deltaX * deg();
+}, {passive: false});
+const step = n => { w = 1 / 170; goal += n * STEP * (small ? 2 : 4); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 arc.onclick = e => { const t = e.target.closest('[data-id]'); if (t && moved < 8) open(t.dataset.id); };
 arc.ondragstart = () => false;
 if (matchMedia('(hover: hover)').matches && !calm) {

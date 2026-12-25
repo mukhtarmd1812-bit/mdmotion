@@ -108,6 +108,11 @@ h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spac
 .end :focus-visible{outline-color:#fff}
 footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
+.splash{position:fixed;inset:0;z-index:60;background:#08080a;transition:opacity .45s}.splash.off{opacity:0;pointer-events:none}
+.splash video{width:100%;height:100%;object-fit:cover;display:block}
+.splash button{position:absolute;right:18px;bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.outro{background:#08080a}.outro video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
+@media(max-aspect-ratio:1/1){.outro video{height:min(128vw,82vh)}}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.95);display:grid;place-items:center;padding:16px}
 .lb video{display:block;height:min(80vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;margin:auto}
 @keyframes flip{from{transform:perspective(1200px) rotateY(-70deg) scale(.8)}to{transform:none}}.lb>div{animation:flip .55s cubic-bezier(.2,.8,.2,1)}
@@ -131,6 +136,24 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 </style>
 </head>
 <body>
+<div class="splash" id="splash" hidden><video id="intro" muted playsinline></video><button class="btn line" id="skip">Skip intro</button></div>
+<script>
+const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'v' : 'h';
+const film = (v, name) => fetch(`media/${name}-${shape}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); })
+  .then(b => { v.src = URL.createObjectURL(new Blob([b], {type:'video/mp4'})); });
+{ // intro: once per visit; never keeps anyone waiting if it can't play
+  let seen; try { seen = sessionStorage.getItem('mdm-intro'); sessionStorage.setItem('mdm-intro', 1); } catch (e) {}
+  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const s = document.getElementById('splash'), v = document.getElementById('intro');
+    s.hidden = false; v.muted = true; document.documentElement.style.overflow = 'hidden';
+    const end = () => { document.documentElement.style.overflow = ''; s.classList.add('off'); setTimeout(() => s.remove(), 500); };
+    const late = setTimeout(end, 3500);
+    v.onplaying = () => clearTimeout(late); v.onended = v.onerror = s.onclick = end;
+    v.ontimeupdate = () => { if (v.currentTime > 4.75) end(); };
+    film(v, 'intro').then(() => v.play()).catch(end);
+  }
+}
+</script>
 <div class="contact"><div class="in">
   <span>Available for edits and bookings</span>
   <a href="tel:+916204550880">+91 62045 50880</a>
@@ -182,6 +205,7 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
     <a href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener"><small>Instagram</small>@mdmotion.in</a>
   </div>
 </div></section>
+<section class="outro" aria-label="Thanks for watching"><video id="outro" muted playsinline preload="none"></video></section>
 </main>
 <footer><div class="in"><span>© MD Motion</span><span>Edited by Mukhtar</span></div></footer>
 
@@ -368,6 +392,14 @@ cards.forEach(c => {
   }, 180); };
   c.onmouseleave = () => { on = false; f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); c.classList.remove('playing'); if (v) v.pause(); };
 });
+
+// outro: plays each time it scrolls into view and holds on the contact card
+const outro = $('outro'); let ready;
+outro.ontimeupdate = () => { if (outro.currentTime > 4.1) outro.pause(); };
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return outro.pause();
+  (ready ||= film(outro, 'outro')).then(() => { if (calm) outro.currentTime = 4; else { outro.currentTime = 0; outro.play().catch(() => {}); } }).catch(() => outro.parentNode.hidden = true);
+}, {threshold:.45}).observe(outro);
 
 // player
 const v = $('lb-v'); let now = null, back = null;

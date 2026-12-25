@@ -108,11 +108,11 @@ h1{font-size:clamp(40px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spac
 .end :focus-visible{outline-color:#fff}
 footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
-.splash{position:fixed;inset:0;z-index:60;background:#08080a;transition:opacity .45s}.splash.off{opacity:0;pointer-events:none}
-.splash video{width:100%;height:100%;object-fit:cover;display:block}
-.splash button{position:absolute;right:18px;bottom:max(18px,env(safe-area-inset-bottom,0px))}
-.outro{background:#08080a}.outro video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
-@media(max-aspect-ratio:1/1){.outro video{height:min(128vw,82vh)}}
+.film{background:#08080a}.film video{display:block;width:100%;height:min(56.25vw,82vh);object-fit:cover;margin:auto}
+.film.slim video{height:min(38vw,62vh)}
+@media(max-aspect-ratio:1/1){.film video{height:min(128vw,82vh)}.film.slim video{height:min(84vw,60vh)}}
+.glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;pointer-events:none}
+.arc,.hint{z-index:1}.hint{position:relative}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.95);display:grid;place-items:center;padding:16px}
 .lb video{display:block;height:min(80vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;margin:auto}
 @keyframes flip{from{transform:perspective(1200px) rotateY(-70deg) scale(.8)}to{transform:none}}.lb>div{animation:flip .55s cubic-bezier(.2,.8,.2,1)}
@@ -136,24 +136,6 @@ footer{padding:26px var(--gut);font-size:14px;color:var(--soft)}footer .in{displ
 </style>
 </head>
 <body>
-<div class="splash" id="splash" hidden><video id="intro" muted playsinline></video><button class="btn line" id="skip">Skip intro</button></div>
-<script>
-const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'v' : 'h';
-const film = (v, name) => fetch(`media/${name}-${shape}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); })
-  .then(b => { v.src = URL.createObjectURL(new Blob([b], {type:'video/mp4'})); });
-{ // intro: once per visit; never keeps anyone waiting if it can't play
-  let seen; try { seen = sessionStorage.getItem('mdm-intro'); sessionStorage.setItem('mdm-intro', 1); } catch (e) {}
-  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const s = document.getElementById('splash'), v = document.getElementById('intro');
-    s.hidden = false; v.muted = true; document.documentElement.style.overflow = 'hidden';
-    const end = () => { document.documentElement.style.overflow = ''; s.classList.add('off'); setTimeout(() => s.remove(), 500); };
-    const late = setTimeout(end, 3500);
-    v.onplaying = () => clearTimeout(late); v.onended = v.onerror = s.onclick = end;
-    v.ontimeupdate = () => { if (v.currentTime > 4.75) end(); };
-    film(v, 'intro').then(() => v.play()).catch(end);
-  }
-}
-</script>
 <div class="contact"><div class="in">
   <span>Available for edits and bookings</span>
   <a href="tel:+916204550880">+91 62045 50880</a>
@@ -167,6 +149,7 @@ const film = (v, name) => fetch(`media/${name}-${shape}.mp4`).then(r => { if (!r
 
 <main id="top">
 <section class="hero">
+  <video class="glow" data-film="glow" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="say">
     <p class="who"><b>Mukhtar</b>, video editor, India</p>
     <h1>Raw clips in. Scroll&#8209;stoppers out.</h1>
@@ -183,6 +166,8 @@ const film = (v, name) => fetch(`media/${name}-${shape}.mp4`).then(r => { if (!r
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn line" id="more"></button></div>
 </div></section>
+
+<section class="film slim" aria-hidden="true"><video data-film="intro" muted loop playsinline preload="none"></video></section>
 
 <section class="band serv" id="services"><div class="in">
   <h2>What I edit</h2>
@@ -205,7 +190,7 @@ const film = (v, name) => fetch(`media/${name}-${shape}.mp4`).then(r => { if (!r
     <a href="https://instagram.com/mdmotion.in" target="_blank" rel="noopener"><small>Instagram</small>@mdmotion.in</a>
   </div>
 </div></section>
-<section class="outro" aria-label="Thanks for watching"><video id="outro" muted playsinline preload="none"></video></section>
+<section class="film" aria-label="Thanks for watching"><video data-film="outro" muted loop playsinline preload="none"></video></section>
 </main>
 <footer><div class="in"><span>© MD Motion</span><span>Edited by Mukhtar</span></div></footer>
 
@@ -315,13 +300,13 @@ arc.insertAdjacentHTML('beforeend', PHOTO ? `<div class="main" id="main" style="
 if (!PHOTO && !calm) clip('gold').then(u => { const m = $('main').firstChild; m.ontimeupdate = () => { if (m.currentTime > 4.6) m.currentTime = 0; }; m.muted = true; m.src = u; m.play().catch(() => {}); });
 const tiles = [...ring.children], minis = {};
 const mini = id => minis[id] ||= fetch(`media/p/${id}.mp4`).then(r => r.blob()).then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
-const SEE = 58, PLAY = calm ? -1 : small ? 16 : 44;
+const SEE = 58, PLAY = calm ? -1 : small ? 20 : 50;
 let turn = 0, speed = 0, last = 0, mark = null, live = true, grab = null, moved = 0, over = false;
-function stage() {   // hide what is behind the camera, run previews only on a checkerboard of what is in front
+function stage() {   // hide what is behind the camera, run the preview loops of everything in front
   tiles.forEach((t, i) => {
     const c = i % COLS, d = Math.abs(((c * STEP - turn) % 360 + 540) % 360 - 180);
     t.style.visibility = d < SEE ? '' : 'hidden';
-    const run = live && d < PLAY && (c + (i >= COLS)) % 2 === 0;
+    const run = live && d < PLAY;
     if (run === !!t.run) return;
     t.run = run; let v = t.firstChild;
     if (!run) return v && v.pause();
@@ -393,13 +378,16 @@ cards.forEach(c => {
   c.onmouseleave = () => { on = false; f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); c.classList.remove('playing'); if (v) v.pause(); };
 });
 
-// outro: plays each time it scrolls into view and holds on the contact card
-const outro = $('outro'); let ready;
-outro.ontimeupdate = () => { if (outro.currentTime > 4.1) outro.pause(); };
-new IntersectionObserver(([e]) => {
-  if (!e.isIntersecting) return outro.pause();
-  (ready ||= film(outro, 'outro')).then(() => { if (calm) outro.currentTime = 4; else { outro.currentTime = 0; outro.play().catch(() => {}); } }).catch(() => outro.parentNode.hidden = true);
-}, {threshold:.45}).observe(outro);
+// looping films: the glow behind the headline, the intro and the outro. Each runs non-stop while it is on screen
+const shape = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'v' : 'h';
+const films = new IntersectionObserver(es => es.forEach(({target:f, isIntersecting}) => {
+  if (!isIntersecting) return f.pause();
+  const name = f.dataset.film;
+  (f.ready ||= fetch(`media/${name === 'glow' ? name : name + '-' + shape}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => { f.src = URL.createObjectURL(new Blob([b], {type:'video/mp4'})); }))
+    .then(() => { f.muted = true; if (calm) f.currentTime = 3.5; else f.play().catch(() => {}); }).catch(() => {});
+}), {rootMargin:'200px'});
+document.querySelectorAll('[data-film]').forEach(f => films.observe(f));
 
 // player
 const v = $('lb-v'); let now = null, back = null;
